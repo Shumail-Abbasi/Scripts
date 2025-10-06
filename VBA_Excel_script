@@ -1,0 +1,28 @@
+Function GetIPs(clientID As Variant, idRange As Range, ipRange As Range) As String
+    Dim i As Long
+    Dim result As String
+    
+    ' Check if ranges are same size
+    If idRange.Rows.Count <> ipRange.Rows.Count Then
+        GetIPs = "Range size mismatch"
+        Exit Function
+    End If
+    
+    ' Loop through the ranges
+    For i = 1 To idRange.Rows.Count
+        If Trim(idRange.Cells(i, 1).Value) = Trim(clientID) Then
+            If Len(result) = 0 Then
+                result = ipRange.Cells(i, 1).Value
+            Else
+                result = result & ", " & ipRange.Cells(i, 1).Value
+            End If
+        End If
+    Next i
+
+    ' Return result
+    If Len(result) = 0 Then
+        GetIPs = "No match"
+    Else
+        GetIPs = result
+    End If
+End Function
